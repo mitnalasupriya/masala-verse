@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-charcoal: #171310;
+  --color-maroon: #651c24;
+  --color-saffron: #e6a23c;
+  --color-gold: #c5a46d;
+  --color-cream: #fff1dc;
+  --color-leaf: #52634b;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:root { --dish-bg: #2a1707; --dish-accent: #e6a23c; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html { background: #171310; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { background: #171310; color: #fff1dc; font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+.font-display { font-family: var(--font-display); }
+.jali {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(197,164,109,.16) 10px 11px, transparent 12px),
+    radial-gradient(circle at 0 0, transparent 0 9px, rgba(197,164,109,.12) 10px 11px, transparent 12px),
+    radial-gradient(circle at 100% 100%, transparent 0 9px, rgba(197,164,109,.12) 10px 11px, transparent 12px);
+  background-size: 36px 36px;
 }
+.copper { background: linear-gradient(135deg, #3b2316, #8a4f2b 45%, #4a2a18 60%, #a8683a); }
+.gold-border { border: 1px solid rgba(197,164,109,.55); box-shadow: inset 0 0 0 4px rgba(23,19,16,.6), inset 0 0 0 5px rgba(197,164,109,.25); }
+.steam {
+  position: absolute; width: 90px; height: 160px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,241,220,.28), transparent 70%);
+  filter: blur(14px); animation: steam 5s ease-in infinite; pointer-events: none;
+}
+@keyframes steam { 0% { transform: translateY(20px) scale(.7); opacity: 0 } 30% { opacity: 1 } 100% { transform: translateY(-160px) scale(1.5); opacity: 0 } }
+:focus-visible { outline: 2px solid var(--dish-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .steam { animation: none; opacity: .25; } }
+button { cursor: pointer; }
